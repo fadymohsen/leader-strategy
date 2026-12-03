@@ -65,6 +65,13 @@ export function buildMetadata({ locale, slug, title, description }: PageMeta): M
 // ── Per-page SEO copy ────────────────────────────────────────────────────────
 
 export const pageMeta = {
+  resources: {
+    title: { en: "Resources — Videos & Articles", ar: "الموارد — فيديوهات ومحتوى" },
+    description: {
+      en: "Videos and articles from Leader Strategies.",
+      ar: "فيديوهات ومحتوى من Leader Strategies.",
+    },
+  },
   home: {
     title: {
       en: "Home — Spiritual Movement Among Egypt's Leaders",

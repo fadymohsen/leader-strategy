@@ -10,6 +10,13 @@ const ar: Dictionary = {
   },
 
   // ── Navigation ────────────────────────────────────────────────────────────
+  resources: {
+    headline: "الموارد",
+    intro: "فيديوهات ومحتوى يساعدك على النمو.",
+    videos: [],
+    items: [],
+  },
+
   nav: {
     brandName: "خدمة القادة المؤثرين",
     home: "الرئيسية",
@@ -18,6 +25,7 @@ const ar: Dictionary = {
     news: "الأخبار",
     courses: "الدورات",
     contact: "اتصل بنا",
+    resources: "الموارد",
     donate: "انضم إلينا",
     langSwitch: "English",
   },

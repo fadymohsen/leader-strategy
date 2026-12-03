@@ -8,6 +8,13 @@ const en = {
   },
 
   // ── Navigation ────────────────────────────────────────────────────────────
+  resources: {
+    headline: "Resources",
+    intro: "Videos and articles to help you grow.",
+    videos: [] as string[],
+    items: [] as ResourceItem[],
+  },
+
   nav: {
     brandName: "",
     home: "Home",
@@ -16,6 +23,7 @@ const en = {
     news: "News",
     courses: "Courses",
     contact: "Contact",
+    resources: "Resources",
     donate: "Join Us",
     langSwitch: "العربية",
   },
@@ -620,6 +628,12 @@ type DeepString<T> = T extends string
   : { [K in keyof T]: DeepString<T[K]> };
 
 type BaseDictionary = DeepString<typeof en>;
+
+export interface ResourceItem {
+  title: string;
+  body: string;
+  link?: string;
+}
 
 export interface SubService {
   /** URL part: /services/<service>/<slug> */

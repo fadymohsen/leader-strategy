@@ -9,6 +9,7 @@ const changeFreq: Record<PageSlug, MetadataRoute.Sitemap[number]["changeFrequenc
   about:      "monthly",
   services:   "monthly",
   news:       "weekly",
+  resources:  "weekly",
   courses:    "monthly",
   contact:    "yearly",
 };
@@ -18,6 +19,7 @@ const priority: Record<PageSlug, number> = {
   about:    0.8,
   services: 0.9,
   news:     0.7,
+  resources: 0.6,
   courses:  0.8,
   contact:  0.6,
 };
@@ -28,6 +30,7 @@ const lastModified: Record<PageSlug, Date> = {
   about:    new Date("2026-10-07"),
   services: new Date("2026-10-08"),
   news:     new Date("2026-10-07"),
+  resources: new Date("2026-12-03"),
   courses:  new Date("2026-10-03"),
   contact:  new Date("2026-09-01"),
 };

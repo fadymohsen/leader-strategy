@@ -33,6 +33,7 @@ async function Navbar({
     { href: `/${locale}/services`, label: nav.services },
     ...(coursesVisible ? [{ href: `/${locale}/courses`, label: nav.courses }] : []),
     { href: `/${locale}/news`, label: nav.news },
+    { href: `/${locale}/resources`, label: nav.resources },
     { href: `/${locale}/contact`, label: nav.contact },
   ];
 
@@ -130,6 +131,7 @@ function Footer({
     { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/services`, label: nav.services },
     { href: `/${locale}/news`, label: nav.news },
+    { href: `/${locale}/resources`, label: nav.resources },
     { href: `/${locale}/contact`, label: nav.contact },
   ];
 

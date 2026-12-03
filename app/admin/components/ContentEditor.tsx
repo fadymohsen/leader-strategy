@@ -14,13 +14,14 @@ import { resolveSubServices } from "@/lib/subservices";
 import { NO_PHOTO } from "@/lib/photo";
 import { parseVideo } from "@/lib/video";
 
-export type SectionKey = "global" | "home" | "about" | "services" | "news" | "courses" | "contact";
+export type SectionKey = "global" | "home" | "about" | "services" | "news" | "resources" | "courses" | "contact";
 
 export const CONTENT_SECTIONS: { key: SectionKey; label: string; hint: string; path: string }[] = [
   { key: "home", label: "Home", hint: "Hero, stats, pillars, sectors", path: "" },
   { key: "about", label: "About", hint: "Story, mission, values", path: "/about" },
   { key: "services", label: "Services", hint: "Service cards and their pages", path: "/services" },
   { key: "news", label: "News", hint: "Articles and photo gallery", path: "/news" },
+  { key: "resources", label: "Resources", hint: "Videos and content", path: "/resources" },
   { key: "courses", label: "Courses", hint: "Training courses", path: "/courses" },
   { key: "contact", label: "Contact", hint: "Contact page and form labels", path: "/contact" },
   { key: "global", label: "Menu, Footer & SEO", hint: "Navigation, footer, search metadata", path: "" },
@@ -1238,7 +1239,7 @@ export function ContentEditor({
                           content: (
                             <>
                               <p className="text-sm text-ink-muted">
-                                {t("Set photos once in the English version and they also apply to Arabic. Empty = the default photo from the Photos library.")}
+                                {t("Photos are shared between English and Arabic. Empty = the default photo from the Photos library.")}
                               </p>
                               <div className="grid sm:grid-cols-2 gap-4">
                                 <ImageField
@@ -1909,6 +1910,82 @@ export function ContentEditor({
       )}
 
       {/* ── CONTACT ── */}
+      {section === "resources" && (
+        <div className="space-y-6">
+          <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Page header")}</h3>
+            <Field
+              label={t("Headline")}
+              dir={dir}
+              value={dict.resources.headline}
+              onChange={(v) => update({ ...dict, resources: { ...dict.resources, headline: v } })}
+            />
+            <Field
+              label={t("Intro")}
+              dir={dir}
+              multiline
+              value={dict.resources.intro}
+              onChange={(v) => update({ ...dict, resources: { ...dict.resources, intro: v } })}
+            />
+          </Panel>
+
+          <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Videos")}</h3>
+            <VideoListEditor
+              videos={dict.resources.videos}
+              onChange={(videos) => update({ ...dict, resources: { ...dict.resources, videos } })}
+              onPick={() =>
+                setPicker({
+                  kind: "video",
+                  title: t("Add videos"),
+                  onSelect: () => {},
+                  onSelectMany: (urls) =>
+                    update({ ...dict, resources: { ...dict.resources, videos: [...dict.resources.videos, ...urls] } }),
+                })
+              }
+            />
+          </Panel>
+
+          <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Content")}</h3>
+            {dict.resources.items.map((item, i) => {
+              const setItems = (items: typeof dict.resources.items) =>
+                update({ ...dict, resources: { ...dict.resources, items } });
+              const patch = (p: Partial<typeof item>) =>
+                setItems(dict.resources.items.map((x, k) => (k === i ? { ...x, ...p } : x)));
+              return (
+                <div key={i} className="rounded-lg border border-border bg-sand-raised p-4 space-y-3">
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      title={t("Remove")}
+                      onClick={() => {
+                        if (confirm(`${t("Remove")} "${item.title}"?`)) setItems(dict.resources.items.filter((_, k) => k !== i));
+                      }}
+                      className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <Field label={t("Title")} dir={dir} value={item.title} onChange={(v) => patch({ title: v })} />
+                  <Field label={t("Body")} dir={dir} multiline value={item.body} onChange={(v) => patch({ body: v })} />
+                  <Field label={t("Link (optional)")} value={item.link ?? ""} onChange={(v) => patch({ link: v })} />
+                </div>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() =>
+                update({ ...dict, resources: { ...dict.resources, items: [...dict.resources.items, { title: "", body: "" }] } })
+              }
+              className="w-full py-3 border-2 border-dashed border-border-strong rounded-lg text-sm font-semibold text-clay hover:border-clay inline-flex items-center justify-center gap-1.5"
+            >
+              <Plus className="w-4 h-4" /> {t("Add content")}
+            </button>
+          </Panel>
+        </div>
+      )}
+
       {section === "contact" && (
         <Panel>
           <h3 className="font-display text-lg text-ink">{t("Contact Page & Form Labels")}</h3>

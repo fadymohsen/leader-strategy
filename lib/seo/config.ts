@@ -23,7 +23,7 @@ export const siteConfig = {
 export type SupportedLocale = (typeof siteConfig.locales)[number];
 
 /** All page slugs (empty string = home) */
-export const pageSlugs = ["", "about", "services", "news", "courses", "contact"] as const;
+export const pageSlugs = ["", "about", "services", "news", "resources", "courses", "contact"] as const;
 export type PageSlug = (typeof pageSlugs)[number];
 
 /** Canonical URL builder */

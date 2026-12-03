@@ -166,8 +166,8 @@ export const AR: Record<string, string> = {
   "e.g. youth-ministry": "مثال: youth-ministry",
   "Leave the address unchanged for the built-in services, or their page will stop working.":
     "لا تغيّر العنوان في الخدمات الأساسية وإلا ستتوقف صفحتها عن العمل.",
-  "Set photos once in the English version and they also apply to Arabic. Empty = the default photo from the Photos library.":
-    "حدّد الصور مرة واحدة في النسخة الإنجليزية وستنطبق على العربية أيضًا. فارغ = الصورة الافتراضية من مكتبة الصور.",
+  "Photos are shared between English and Arabic. Empty = the default photo from the Photos library.":
+    "الصور مشتركة بين النسختين العربية والإنجليزية. فارغ = الصورة الافتراضية من مكتبة الصور.",
   "Main photo (card + page top)": "الصورة الرئيسية (البطاقة وأعلى الصفحة)",
   "Main photo for": "الصورة الرئيسية لـ",
   Logo: "الشعار",
@@ -426,4 +426,9 @@ export const AR: Record<string, string> = {
   "Media Gallery Photo 1": "الميديا: صورة المعرض 1",
   "Media Gallery Photo 2": "الميديا: صورة المعرض 2",
   "Media Gallery Photo 3": "الميديا: صورة المعرض 3",
+  "Resources": "الموارد",
+  "Videos and content": "الفيديوهات والمحتوى",
+  "Page header": "رأس الصفحة",
+  "Link (optional)": "الرابط (اختياري)",
+  "Add content": "إضافة محتوى",
 };

@@ -11,6 +11,7 @@ import {
   Newspaper,
   GraduationCap,
   Phone,
+  Library,
   Navigation,
   Image as ImageIcon,
   Inbox,
@@ -26,6 +27,7 @@ import {
 import type { Dictionary } from "@/lib/i18n/en";
 import type { Locale } from "@/lib/i18n";
 import type { GalleryItem, MediaSlotDefinition } from "@/lib/media";
+import { syncMedia } from "@/lib/syncMedia";
 import { AdminLogin } from "./AdminLogin";
 import { ContentEditor, CONTENT_SECTIONS, type SectionKey } from "./ContentEditor";
 import { MediaManager } from "./MediaManager";
@@ -39,6 +41,7 @@ const SECTION_ICONS: Record<SectionKey, React.ComponentType<{ className?: string
   services: Briefcase,
   news: Newspaper,
   courses: GraduationCap,
+  resources: Library,
   contact: Phone,
   global: Navigation,
 };
@@ -398,8 +401,14 @@ ${target}`)) return;
                   ar={ar}
                   coursesVisible={coursesVisible}
                   onChangeDict={(loc: Locale, next: Dictionary) => {
-                    if (loc === "en") setEn(next);
-                    else setAr(next);
+                    // photos and videos are shared: mirror media changes into the other language
+                    if (loc === "en") {
+                      setEn(next);
+                      setAr(syncMedia(en, next, ar));
+                    } else {
+                      setAr(next);
+                      setEn(syncMedia(ar, next, en));
+                    }
                     setDirty(true);
                   }}
                   onChangeCoursesVisible={(v) => {
