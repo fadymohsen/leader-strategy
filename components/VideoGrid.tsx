@@ -1,5 +1,32 @@
-import { parseVideo } from "@/lib/video";
+import { parseVideo, type VideoSource } from "@/lib/video";
 import { Reveal, RevealScale } from "./Reveal";
+
+function Player({ video, title, className }: { video: VideoSource; title: string; className: string }) {
+  return (
+    <div className={`relative overflow-hidden rounded-xl bg-ink shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.12)] ring-1 ring-border ${className}`}>
+      {video.kind === "embed" ? (
+        <iframe
+          src={video.src}
+          title={title}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      ) : (
+        <video
+          // #t=0.1 makes browsers show the first frame as the poster
+          src={`${video.src}#t=0.1`}
+          controls
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-contain bg-ink"
+        />
+      )}
+    </div>
+  );
+}
 
 /** Responsive grid of video players: uploaded files, YouTube and Vimeo links. */
 export function VideoGrid({
@@ -14,7 +41,9 @@ export function VideoGrid({
   className?: string;
 }) {
   if (videos.length === 0) return null;
-  const single = videos.length === 1;
+  const parsed = videos.map(parseVideo);
+  const shorts = parsed.filter((v) => v.kind === "embed" && v.vertical);
+  const wide = parsed.filter((v) => !shorts.includes(v));
 
   return (
     <section className={className}>
@@ -28,37 +57,26 @@ export function VideoGrid({
           <h2 className="font-display text-2xl md:text-3xl text-ink">{headline}</h2>
         </Reveal>
 
-        <div className={`grid gap-6 ${single ? "max-w-4xl mx-auto" : "sm:grid-cols-2"}`}>
-          {videos.map((url, i) => {
-            const v = parseVideo(url);
-            return (
-              <RevealScale key={`${url}-${i}`} delay={(i % 2) * 120}>
-                <div className="relative aspect-video overflow-hidden rounded-xl bg-ink shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.12)] ring-1 ring-border">
-                  {v.kind === "embed" ? (
-                    <iframe
-                      src={v.src}
-                      title={`Video ${i + 1}`}
-                      loading="lazy"
-                      allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
-                      allowFullScreen
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      className="absolute inset-0 h-full w-full border-0"
-                    />
-                  ) : (
-                    <video
-                      // #t=0.1 makes browsers show the first frame as the poster
-                      src={`${v.src}#t=0.1`}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="absolute inset-0 h-full w-full object-contain bg-ink"
-                    />
-                  )}
-                </div>
+        {wide.length > 0 && (
+          <div className={`grid gap-6 ${wide.length === 1 ? "max-w-4xl mx-auto" : "sm:grid-cols-2"}`}>
+            {wide.map((v, i) => (
+              <RevealScale key={`${v.src}-${i}`} delay={(i % 2) * 120}>
+                <Player video={v} title={`Video ${i + 1}`} className="aspect-video" />
               </RevealScale>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
+
+        {/* Shorts: vertical cards in their own row */}
+        {shorts.length > 0 && (
+          <div className={`flex flex-wrap justify-center gap-6 ${wide.length > 0 ? "mt-6" : ""}`}>
+            {shorts.map((v, i) => (
+              <RevealScale key={`${v.src}-${i}`} delay={(i % 4) * 100} className="w-full max-w-[17rem]">
+                <Player video={v} title={`Short ${i + 1}`} className="aspect-[9/16]" />
+              </RevealScale>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

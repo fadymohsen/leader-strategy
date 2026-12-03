@@ -2,7 +2,7 @@
 
 export type VideoSource =
   | { kind: "file"; src: string }
-  | { kind: "embed"; src: string; provider: "youtube" | "vimeo" };
+  | { kind: "embed"; src: string; provider: "youtube" | "vimeo"; vertical?: boolean };
 
 const YT = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i;
 const VIMEO = /vimeo\.com\/(?:video\/)?(\d+)/i;
@@ -10,7 +10,12 @@ const VIMEO = /vimeo\.com\/(?:video\/)?(\d+)/i;
 export function parseVideo(url: string): VideoSource {
   const yt = url.match(YT);
   if (yt) {
-    return { kind: "embed", provider: "youtube", src: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0` };
+    return {
+      kind: "embed",
+      provider: "youtube",
+      src: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0`,
+      vertical: /youtube\.com\/shorts\//i.test(url), // Shorts are 9:16
+    };
   }
   const vm = url.match(VIMEO);
   if (vm) {
