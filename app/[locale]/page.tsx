@@ -57,7 +57,7 @@ export default async function HomePage({
           priority
           fill
           sizes="100vw"
-          className="object-cover object-[50%_35%]"
+          className="object-cover object-[50%_60%]"
         />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />

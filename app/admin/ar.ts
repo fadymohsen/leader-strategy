@@ -432,4 +432,7 @@ export const AR: Record<string, string> = {
   "Link (optional)": "الرابط (اختياري)",
   "Add content": "إضافة محتوى",
   "Sub-pages": "الصفحات الفرعية",
+  "PDF files": "ملفات PDF",
+  "Upload PDF": "رفع PDF",
+  "Photos and PDF files": "الصور وملفات PDF",
 };

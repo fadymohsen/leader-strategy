@@ -40,8 +40,8 @@ export default async function IspPage({
   return (
     <>
       {/* ── 1. Hero ── */}
-      <section className="grain relative overflow-hidden bg-ink text-sand py-24">
-        <div className="absolute -inset-y-16 inset-x-0">
+      <section className="grain relative overflow-hidden bg-ink text-sand min-h-[70vh] flex items-end pt-32 pb-12">
+        <div className="absolute inset-0">
           {view.hero && (
             <Image
             src={view.hero}
@@ -50,12 +50,12 @@ export default async function IspPage({
             priority
             fill
             sizes="100vw"
-            className="hero-emblem-parallax object-cover object-center"
+            className="object-cover object-[50%_45%]"
           />
           )}
         </div>
         <div className="absolute inset-0 bg-ink/50" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
           <div className="flex items-center gap-3 mb-5">
             {view.logo && (
               <Image

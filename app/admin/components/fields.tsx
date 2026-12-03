@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Plus, Trash2, ArrowUp, ArrowDown, Image as ImageIcon, Film, Link2 } from "lucide-react";
+import { upload } from "@vercel/blob/client";
+import type { ResourceFile } from "@/lib/i18n/en";
 import { useT } from "../i18n";
 import { NO_PHOTO } from "@/lib/photo";
 import { parseVideo } from "@/lib/video";
@@ -199,3 +201,76 @@ export function VideoListEditor({
   );
 }
 
+
+/** PDF uploads, straight from the browser to Vercel Blob. */
+export function FileListEditor({
+  files,
+  onChange,
+}: {
+  files: ResourceFile[];
+  onChange: (next: ResourceFile[]) => void;
+}) {
+  const t = useT();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function add(e: React.ChangeEvent<HTMLInputElement>) {
+    const picked = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (picked.length === 0) return;
+    setBusy(true);
+    setError("");
+    const added: ResourceFile[] = [];
+    try {
+      // shortcut: PDFs are not listed in the media library; add them there if admins need to reuse or delete the stored file
+      for (const file of picked) {
+        const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const blob = await upload(`files/${safe}`, file, {
+          access: "public",
+          handleUploadUrl: "/api/admin/upload/video",
+          contentType: "application/pdf",
+          multipart: file.size > 20 * 1024 * 1024,
+        });
+        added.push({ url: blob.url, title: file.name.replace(/\.pdf$/i, "") });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    }
+    // keep whatever did upload, even if a later file failed
+    if (added.length) onChange([...files, ...added]);
+    setBusy(false);
+  }
+
+  return (
+    <div className="rounded-lg border border-dashed border-border-strong bg-sand-raised p-4 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-semibold text-ink">
+          {t("PDF files")} ({files.length})
+        </p>
+        <label className="inline-flex items-center gap-1.5 px-4 py-2 bg-clay hover:bg-clay-deep text-sand text-sm font-semibold rounded-lg cursor-pointer">
+          <Plus className="w-4 h-4" /> {busy ? t("Uploading...") : t("Upload PDF")}
+          <input type="file" accept="application/pdf,.pdf" multiple className="sr-only" disabled={busy} onChange={add} />
+        </label>
+      </div>
+      {error && <p className="text-sm text-red-700">{t(error)}</p>}
+      {files.map((f, i) => (
+        <div key={f.url} className="flex items-center gap-2">
+          <input
+            type="text"
+            dir="auto"
+            aria-label={t("Title")}
+            value={f.title}
+            onChange={(e) => onChange(files.map((x, k) => (k === i ? { ...x, title: e.target.value } : x)))}
+            className="flex-1 min-w-0 px-3.5 py-2.5 text-[15px] bg-white border border-border-strong rounded-lg focus:outline-none focus:border-clay"
+          />
+          <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-clay hover:underline">
+            PDF
+          </a>
+          <button type="button" title={t("Remove")} onClick={() => onChange(files.filter((_, k) => k !== i))} className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+            <Trash2 className="w-4 h-4" />
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}

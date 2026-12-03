@@ -55,8 +55,8 @@ export default async function ServicesPage({
       <ServicesJsonLd locale={locale} />
 
       {/* ── Hero ── */}
-      <section className="grain relative overflow-hidden bg-ink text-sand py-20">
-        <div className="absolute -inset-y-16 inset-x-0">
+      <section className="grain relative overflow-hidden bg-ink text-sand min-h-[70vh] flex items-end pt-32 pb-12">
+        <div className="absolute inset-0">
           {media["services.hero"] && (
             <Image
             src={media["services.hero"]}
@@ -65,12 +65,12 @@ export default async function ServicesPage({
             priority
             fill
             sizes="100vw"
-            className="hero-emblem-parallax object-cover"
+            className="object-cover object-[50%_58%]"
           />
           )}
         </div>
         <div className="absolute inset-0 bg-ink/30" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
           <span className="block mb-4 text-clay-soft text-xs font-semibold uppercase tracking-widest drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
             {services.hero.badge}
           </span>

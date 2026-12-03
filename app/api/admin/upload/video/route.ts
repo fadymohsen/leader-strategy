@@ -4,7 +4,7 @@ import { isAdminAuthenticated } from "@/lib/auth";
 import { ensureSchema, getSql } from "@/lib/db";
 import { VIDEO_TYPES } from "@/lib/video";
 
-// Videos go straight from the browser to Vercel Blob (serverless request bodies are
+// Videos and PDFs go straight from the browser to Vercel Blob (serverless request bodies are
 // capped at ~4.5 MB). This route only issues the upload token and records the asset.
 const MAX_VIDEO_BYTES = 500 * 1024 * 1024; // 500 MB
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
       request: req,
       token: process.env.BLOB_READ_WRITE_TOKEN,
       onBeforeGenerateToken: async () => ({
-        allowedContentTypes: VIDEO_TYPES,
+        allowedContentTypes: [...VIDEO_TYPES, "application/pdf"],
         maximumSizeInBytes: MAX_VIDEO_BYTES,
         addRandomSuffix: true,
       }),

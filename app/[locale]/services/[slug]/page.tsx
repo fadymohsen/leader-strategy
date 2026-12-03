@@ -43,9 +43,9 @@ export default async function ServiceDetailPage({
   return (
     <>
       {/* ── Hero ── */}
-      <section className="grain relative overflow-hidden bg-ink text-sand py-24">
+      <section className="grain relative overflow-hidden bg-ink text-sand min-h-[70vh] flex items-end pt-32 pb-12">
         {hero && (
-          <div className="absolute -inset-y-16 inset-x-0">
+          <div className="absolute inset-0">
             <Image
               src={hero}
               alt=""
@@ -53,12 +53,12 @@ export default async function ServiceDetailPage({
               priority
               fill
               sizes="100vw"
-              className="hero-emblem-parallax object-cover object-center"
+              className="object-cover object-[50%_45%]"
             />
           </div>
         )}
         <div className="absolute inset-0 bg-ink/50" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
           <div className="flex items-center gap-3 mb-5">
             {logo && (
               <Image

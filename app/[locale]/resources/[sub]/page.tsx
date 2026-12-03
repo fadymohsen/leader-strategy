@@ -6,6 +6,7 @@ import { getDictionary, isValidLocale, type Locale } from "@/lib/i18n";
 import { photoOr } from "@/lib/photo";
 import { Reveal, RevealScale } from "@/components/Reveal";
 import { VideoGrid } from "@/components/VideoGrid";
+import { PdfList } from "@/components/PdfList";
 
 type Params = { locale: string; sub: string };
 
@@ -38,14 +39,14 @@ export default async function ResourceSubPage({ params }: { params: Promise<Para
   const gallery = (page.gallery ?? []).filter(Boolean);
   const videos = (page.videos ?? []).filter(Boolean);
   const sections = (page.sections ?? []).filter((s) => s.title || s.desc);
-  const empty = !page.body && !page.goal && !sections.length && !gallery.length && !videos.length;
+  const empty = !page.body && !page.goal && !sections.length && !gallery.length && !videos.length && !page.files?.length;
 
   return (
     <>
-      <section className="grain relative overflow-hidden bg-ink text-sand py-24">
-        {hero && <Image src={hero} alt="" aria-hidden priority fill sizes="100vw" className="object-cover" />}
+      <section className="grain relative overflow-hidden bg-ink text-sand min-h-[70vh] flex items-end pt-32 pb-12">
+        {hero && <Image src={hero} alt="" aria-hidden priority fill sizes="100vw" className="object-cover object-[50%_45%]" />}
         {hero && <div className="absolute inset-0 bg-ink/55" />}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 hero-stagger">
           <Link href={`/${locale}/resources`} className="inline-block mb-5 text-sm text-sand/80 hover:text-sand hover:underline">
             {dict.resources.headline}
           </Link>
@@ -91,6 +92,8 @@ export default async function ResourceSubPage({ params }: { params: Promise<Para
           </div>
         </section>
       )}
+
+      <PdfList files={page.files} locale={locale} />
 
       <VideoGrid videos={videos} headline={isAr ? "الفيديوهات" : "Videos"} className="bg-sand-raised py-16" />
 

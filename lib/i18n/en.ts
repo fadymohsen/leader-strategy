@@ -13,6 +13,8 @@ const en = {
     intro: "Videos and articles to help you grow.",
     videos: [] as string[],
     items: [] as ResourceItem[],
+    gallery: [] as string[],
+    files: [] as ResourceFile[],
     pages: [
       { slug: "art-of-leadership", title: "The Art of Leadership" },
       { slug: "home-builders", title: "Home Builders Series" },
@@ -643,7 +645,14 @@ export interface ResourceItem {
   link?: string;
 }
 
+export interface ResourceFile {
+  url: string;
+  title: string;
+}
+
 export interface SubService {
+  /** PDF downloads (resource pages). */
+  files?: ResourceFile[];
   /** URL part: /services/<service>/<slug> */
   slug: string;
   title: string;

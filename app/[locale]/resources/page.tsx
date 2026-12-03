@@ -4,6 +4,8 @@ import { getDictionary, isValidLocale } from "@/lib/i18n";
 import { buildMetadata, pageMeta } from "@/lib/seo/metadata";
 import { Reveal, RevealScale } from "@/components/Reveal";
 import { VideoGrid } from "@/components/VideoGrid";
+import { PdfList } from "@/components/PdfList";
+import Image from "next/image";
 import { SubServiceCards } from "@/components/SubServiceCards";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -19,6 +21,7 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
   const { resources } = await getDictionary(locale);
   const isAr = locale === "ar";
   const videos = resources.videos.filter(Boolean);
+  const gallery = resources.gallery.filter(Boolean);
   const items = resources.items.filter((i) => i.title || i.body);
 
   return (
@@ -39,6 +42,20 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
       />
 
       <VideoGrid videos={videos} headline={isAr ? "الفيديوهات" : "Videos"} className="bg-sand py-16" />
+
+      {gallery.length > 0 && (
+        <section className="bg-sand py-16">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+            {gallery.map((src, i) => (
+              <div key={`${src}-${i}`} className="relative aspect-square rounded-lg overflow-hidden">
+                <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <PdfList files={resources.files} locale={locale} />
 
       {items.length > 0 && (
         <section className="bg-sand-raised py-16">

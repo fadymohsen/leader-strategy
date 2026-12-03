@@ -15,6 +15,8 @@ const ar: Dictionary = {
     intro: "فيديوهات ومحتوى يساعدك على النمو.",
     videos: [],
     items: [],
+    gallery: [],
+    files: [],
     pages: [
       { slug: "art-of-leadership", title: "فن القيادة" },
       { slug: "home-builders", title: "سلسلة بناؤو البيت" },

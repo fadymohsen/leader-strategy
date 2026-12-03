@@ -5,7 +5,7 @@ import type { ServiceItem, SubService } from "@/lib/i18n/en";
 import { NO_PHOTO } from "@/lib/photo";
 import { resolveSubServices, slugify } from "@/lib/subservices";
 import { useT } from "../i18n";
-import { Field, ImageField, VideoListEditor } from "./fields";
+import { Field, FileListEditor, ImageField, VideoListEditor } from "./fields";
 import { Panel, Tabs } from "./ui";
 
 export interface PickerConfig {
@@ -24,7 +24,7 @@ function move<T>(list: T[], i: number, d: -1 | 1): T[] {
   return copy;
 }
 
-function PhotoList({
+export function PhotoList({
   photos,
   onChange,
   onAdd,
@@ -85,7 +85,9 @@ function SubServiceCard({
   onMove,
   onDelete,
   openPicker,
+  withFiles,
 }: {
+  withFiles?: boolean;
   sub: SubService;
   index: number;
   total: number;
@@ -195,6 +197,7 @@ function SubServiceCard({
                     })
                   }
                 />
+                {withFiles && <FileListEditor files={sub.files ?? []} onChange={(next) => onChange({ files: next })} />}
                 <VideoListEditor
                   videos={sub.videos ?? []}
                   onChange={(next) => onChange({ videos: next })}
@@ -261,7 +264,9 @@ export function SubServicesEditor({
   dir,
   onChange,
   openPicker,
+  withFiles,
 }: {
+  withFiles?: boolean;
   item: Pick<ServiceItem, "tags" | "subServices">;
   dir: "ltr" | "rtl";
   onChange: (next: SubService[]) => void;
@@ -310,6 +315,7 @@ export function SubServicesEditor({
         <div className="space-y-4">
           {list.map((sub, i) => (
             <SubServiceCard
+              withFiles={withFiles}
               key={i}
               sub={sub}
               index={i}

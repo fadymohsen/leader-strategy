@@ -8,8 +8,8 @@ import type { Dictionary, NewsArticle, ServiceItem } from "@/lib/i18n/en";
 import type { Locale } from "@/lib/i18n";
 import { MediaPickerModal } from "./MediaPickerModal";
 import { Panel, Tabs } from "./ui";
-import { Field, ImageField, VideoListEditor } from "./fields";
-import { SubServicesEditor } from "./SubServices";
+import { Field, FileListEditor, ImageField, VideoListEditor } from "./fields";
+import { PhotoList, SubServicesEditor } from "./SubServices";
 import { resolveSubServices } from "@/lib/subservices";
 import { NO_PHOTO } from "@/lib/photo";
 import { parseVideo } from "@/lib/video";
@@ -1932,6 +1932,7 @@ export function ContentEditor({
           <Panel defaultOpen>
             <h3 className="font-display text-lg text-ink">{t("Sub-pages")}</h3>
             <SubServicesEditor
+              withFiles
               item={{ tags: [], subServices: dict.resources.pages }}
               dir={dir}
               onChange={(pages) => update({ ...dict, resources: { ...dict.resources, pages } })}
@@ -1953,6 +1954,26 @@ export function ContentEditor({
                     update({ ...dict, resources: { ...dict.resources, videos: [...dict.resources.videos, ...urls] } }),
                 })
               }
+            />
+          </Panel>
+
+          <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Photos and PDF files")}</h3>
+            <PhotoList
+              photos={dict.resources.gallery}
+              onChange={(gallery) => update({ ...dict, resources: { ...dict.resources, gallery } })}
+              onAdd={() =>
+                setPicker({
+                  title: t("Add photos"),
+                  onSelect: () => {},
+                  onSelectMany: (urls) =>
+                    update({ ...dict, resources: { ...dict.resources, gallery: [...dict.resources.gallery, ...urls] } }),
+                })
+              }
+            />
+            <FileListEditor
+              files={dict.resources.files}
+              onChange={(files) => update({ ...dict, resources: { ...dict.resources, files } })}
             />
           </Panel>
 

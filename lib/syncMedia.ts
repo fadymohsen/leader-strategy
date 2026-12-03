@@ -5,7 +5,7 @@ import { resolveSubServices } from "./subservices";
  * Photos and videos are shared between languages: whatever media field an admin
  * edit changed in one language is copied to the matching entry in the other.
  */
-const MEDIA = ["image", "logo", "aboutImage", "gallery", "videos"] as const;
+const MEDIA = ["image", "logo", "aboutImage", "gallery", "videos", "files"] as const;
 
 type Rec = object;
 const get = (o: Rec | undefined, f: string) => (o as Record<string, unknown> | undefined)?.[f];
