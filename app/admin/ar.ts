@@ -410,8 +410,8 @@ export const AR: Record<string, string> = {
   "Overview text": "نص النبذة",
   "Goal (bottom of the page)": "الهدف (أسفل الصفحة)",
   "Main photo (top of the page)": "الصورة الرئيسية (أعلى الصفحة)",
-  "Each button on the service page opens its own page. Add pages here and they appear automatically as buttons.":
-    "كل زر في صفحة الخدمة يفتح صفحته الخاصة. أضف الصفحات هنا وستظهر تلقائيًا كأزرار.",
+  "Each entry here is a page of its own, shown as a card on the parent page.":
+    "كل عنصر هنا صفحة مستقلة تظهر كبطاقة في الصفحة الرئيسية للقسم.",
   "Right now every tag opens a simple page made from the tag. Make them editable to add text, photos and videos to each one.":
     "حاليًا يفتح كل وسم صفحة بسيطة مبنية عليه. اجعلها قابلة للتعديل لإضافة نص وصور وفيديوهات لكل صفحة.",
   "Make these pages editable": "جعل هذه الصفحات قابلة للتعديل",
@@ -431,4 +431,5 @@ export const AR: Record<string, string> = {
   "Page header": "رأس الصفحة",
   "Link (optional)": "الرابط (اختياري)",
   "Add content": "إضافة محتوى",
+  "Sub-pages": "الصفحات الفرعية",
 };

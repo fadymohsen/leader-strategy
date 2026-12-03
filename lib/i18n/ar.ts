@@ -15,6 +15,14 @@ const ar: Dictionary = {
     intro: "فيديوهات ومحتوى يساعدك على النمو.",
     videos: [],
     items: [],
+    pages: [
+      { slug: "art-of-leadership", title: "فن القيادة" },
+      { slug: "home-builders", title: "سلسلة بناؤو البيت" },
+      { slug: "art-of-marriage", title: "فن الزواج" },
+      { slug: "christian-theology", title: "اللاهوت المسيحي" },
+      { slug: "raising-children", title: "تربية الأطفال" },
+      { slug: "other-resources", title: "مصادر أخرى" },
+    ],
   },
 
   nav: {

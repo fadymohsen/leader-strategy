@@ -64,7 +64,12 @@ export function syncMedia(prev: Dictionary, next: Dictionary, other: Dictionary)
       ...(copyChanged(prev.news, next.news, other.news) ?? other.news),
       articles: syncList(prev.news.articles, next.news.articles, other.news.articles, (a, b) => a.title === b.title, byIndex),
     },
-    resources: copyChanged(prev.resources, next.resources, other.resources) ?? other.resources,
+    resources: {
+      ...(copyChanged(prev.resources, next.resources, other.resources) ?? other.resources),
+      pages: syncList(prev.resources.pages, next.resources.pages, other.resources.pages, (a, b) => a.slug === b.slug, (page) =>
+        other.resources.pages.findIndex((p) => p.slug === page.slug)
+      ),
+    },
     courses: {
       ...other.courses,
       items: syncList(prev.courses.items, next.courses.items, other.courses.items, (a, b) => a.title === b.title, byIndex),

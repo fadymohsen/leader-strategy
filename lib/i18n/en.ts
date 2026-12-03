@@ -13,6 +13,14 @@ const en = {
     intro: "Videos and articles to help you grow.",
     videos: [] as string[],
     items: [] as ResourceItem[],
+    pages: [
+      { slug: "art-of-leadership", title: "The Art of Leadership" },
+      { slug: "home-builders", title: "Home Builders Series" },
+      { slug: "art-of-marriage", title: "The Art of Marriage" },
+      { slug: "christian-theology", title: "Christian Theology" },
+      { slug: "raising-children", title: "Raising Children" },
+      { slug: "other-resources", title: "Other Resources" },
+    ] as SubService[],
   },
 
   nav: {

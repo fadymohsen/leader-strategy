@@ -262,7 +262,7 @@ export function SubServicesEditor({
   onChange,
   openPicker,
 }: {
-  item: ServiceItem;
+  item: Pick<ServiceItem, "tags" | "subServices">;
   dir: "ltr" | "rtl";
   onChange: (next: SubService[]) => void;
   openPicker: (cfg: PickerConfig) => void;
@@ -281,7 +281,7 @@ export function SubServicesEditor({
   return (
     <div className="space-y-4">
       <p className="text-sm text-ink-muted">
-        {t("Each button on the service page opens its own page. Add pages here and they appear automatically as buttons.")}
+        {t("Each entry here is a page of its own, shown as a card on the parent page.")}
       </p>
 
       {!custom && list.length > 0 && (

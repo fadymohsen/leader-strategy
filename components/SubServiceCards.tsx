@@ -8,10 +8,17 @@ export function SubServiceCards({
   item,
   locale,
   parentSlug,
+  base = `/${locale}/services/${parentSlug}`,
+  badge,
+  headline,
 }: {
   item: Pick<ServiceItem, "tags" | "subServices">;
   locale: string;
-  parentSlug: string;
+  parentSlug?: string;
+  /** Link prefix, badge and headline for use outside services. */
+  base?: string;
+  badge?: string;
+  headline?: string;
 }) {
   const subs = resolveSubServices(item);
   if (subs.length === 0) return null;
@@ -22,10 +29,10 @@ export function SubServiceCards({
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8">
         <Reveal className="mb-10 max-w-2xl">
           <span className="inline-block mb-3 text-clay text-xs font-semibold uppercase tracking-widest">
-            {isAr ? "البرامج" : "Programs"}
+            {badge ?? (isAr ? "البرامج" : "Programs")}
           </span>
           <h2 className="font-display text-2xl md:text-3xl text-ink">
-            {isAr ? "استكشف برامجنا" : "Explore our programs"}
+            {headline ?? (isAr ? "استكشف برامجنا" : "Explore our programs")}
           </h2>
         </Reveal>
 
@@ -33,7 +40,7 @@ export function SubServiceCards({
           {subs.map((sub, i) => (
             <RevealScale key={sub.slug} delay={(i % 4) * 100} className="h-full">
               <Link
-                href={`/${locale}/services/${parentSlug}/${sub.slug}`}
+                href={`${base}/${sub.slug}`}
                 className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-sand-raised p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-clay hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_20px_40px_rgba(163,70,42,0.15)]"
               >
                 <span

@@ -1930,6 +1930,16 @@ export function ContentEditor({
           </Panel>
 
           <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Sub-pages")}</h3>
+            <SubServicesEditor
+              item={{ tags: [], subServices: dict.resources.pages }}
+              dir={dir}
+              onChange={(pages) => update({ ...dict, resources: { ...dict.resources, pages } })}
+              openPicker={(cfg) => setPicker(cfg)}
+            />
+          </Panel>
+
+          <Panel defaultOpen>
             <h3 className="font-display text-lg text-ink">{t("Videos")}</h3>
             <VideoListEditor
               videos={dict.resources.videos}

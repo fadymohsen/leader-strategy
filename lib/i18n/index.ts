@@ -56,7 +56,7 @@ const fetchDictionaryFromDb = unstable_cache(
       return fallback;
     }
   },
-  ["site-dictionary"],
+  ["site-dictionary", "resource-pages"], // bump when the dictionary shape changes: the cache outlives deploys
   { revalidate: 60, tags: ["site-content"] }
 );
 

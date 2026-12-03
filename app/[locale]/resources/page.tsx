@@ -4,6 +4,7 @@ import { getDictionary, isValidLocale } from "@/lib/i18n";
 import { buildMetadata, pageMeta } from "@/lib/seo/metadata";
 import { Reveal, RevealScale } from "@/components/Reveal";
 import { VideoGrid } from "@/components/VideoGrid";
+import { SubServiceCards } from "@/components/SubServiceCards";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -29,6 +30,14 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
         </div>
       </section>
 
+      <SubServiceCards
+        item={{ tags: [], subServices: resources.pages.filter((p) => p.title) }}
+        locale={locale}
+        base={`/${locale}/resources`}
+        badge={resources.headline}
+        headline={isAr ? "استكشف المصادر" : "Explore the resources"}
+      />
+
       <VideoGrid videos={videos} headline={isAr ? "الفيديوهات" : "Videos"} className="bg-sand py-16" />
 
       {items.length > 0 && (
@@ -51,7 +60,7 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
         </section>
       )}
 
-      {videos.length === 0 && items.length === 0 && (
+      {videos.length === 0 && items.length === 0 && resources.pages.length === 0 && (
         <section className="bg-sand py-24">
           <Reveal className="text-center">
             <p className="text-ink-muted">{isAr ? "المحتوى قريبًا." : "Content coming soon."}</p>
