@@ -3,7 +3,7 @@ import { Reveal, RevealScale } from "./Reveal";
 
 function Player({ video, title, className }: { video: VideoSource; title: string; className: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-ink shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.12)] ring-1 ring-border ${className}`}>
+    <div className={`relative overflow-hidden rounded-xl bg-ink shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(26,35,50,0.12)] ring-1 ring-border ${className}`}>
       {video.kind === "embed" ? (
         <iframe
           src={video.src}

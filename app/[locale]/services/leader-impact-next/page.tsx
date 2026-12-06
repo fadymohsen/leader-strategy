@@ -113,7 +113,7 @@ export default async function LeaderImpactNextPage({
           <div className="grid md:grid-cols-2 gap-6">
             {service.sections.map((section, i) => (
               <RevealScale key={section.title} delay={(i % 2) * 100} className="h-full">
-              <div className="h-full bg-sand rounded-lg p-6 border border-border transition-all duration-300 hover:-translate-y-1 hover:border-clay hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.12)]">
+              <div className="h-full bg-sand rounded-lg p-6 border border-border transition-all duration-300 hover:-translate-y-1 hover:border-clay hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.12)]">
                 <h3 className="font-semibold text-ink text-lg mb-2">{section.title}</h3>
                 {section.desc && (
                   <p className="text-ink-muted text-sm leading-relaxed mb-3">{section.desc}</p>
@@ -144,7 +144,7 @@ export default async function LeaderImpactNextPage({
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
             {view.gallery.map((src, idx) => (
               <RevealScale key={`${src}-${idx}`} delay={(idx % 3) * 120}>
-                <div className="group relative aspect-square rounded-lg overflow-hidden">
+                <div className="group relative photo-tile aspect-[4/3] rounded-lg overflow-hidden">
                   <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                 </div>
               </RevealScale>

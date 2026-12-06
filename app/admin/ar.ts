@@ -435,4 +435,6 @@ export const AR: Record<string, string> = {
   "PDF files": "ملفات PDF",
   "Upload PDF": "رفع PDF",
   "Photos and PDF files": "الصور وملفات PDF",
+  "Events section": "قسم الفعاليات",
+  "The text is edited per language. Photos are shared by both languages.": "النص يُعدّل لكل لغة على حدة، والصور مشتركة بين اللغتين.",
 };

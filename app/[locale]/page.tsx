@@ -6,22 +6,8 @@ import { getDictionary, isValidLocale } from "@/lib/i18n";
 import { buildMetadata, pageMeta } from "@/lib/seo/metadata";
 import { HomeJsonLd } from "@/components/JsonLd";
 import { Reveal, RevealSlide, RevealScale } from "@/components/Reveal";
-import { serviceSlug } from "@/lib/services";
+import { serviceSlug, resolveServiceView } from "@/lib/services";
 import { getSiteMedia } from "@/lib/media";
-
-// Sector title -> real sub-brand mark, where one exists in public/images.
-// Sectors without a confirmed mark fall back to a plain numbered label.
-const SECTOR_LOGOS: Record<string, string> = {
-  Teachers: "/images/isp-logo.jpeg",
-  FLAG: "/images/flag-logo-new.jpeg",
-  Business: "/images/leader-impact-logo.jpeg",
-  Graduates: "/images/leader-impact-next-logo.jpeg",
-};
-
-function sectorLogo(title: string) {
-  const key = Object.keys(SECTOR_LOGOS).find((k) => title.includes(k));
-  return key ? SECTOR_LOGOS[key] : null;
-}
 
 export async function generateMetadata({
   params,
@@ -41,15 +27,22 @@ export default async function HomePage({
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  const [dict, media] = await Promise.all([getDictionary(locale), getSiteMedia()]);
+  const [dict, enDict, media] = await Promise.all([getDictionary(locale), getDictionary("en"), getSiteMedia()]);
   const { home } = dict;
+
+  // each sector row shows its service's own photo, so admin photo edits carry here too
+  const sectorPhoto = (slug: string | null) => {
+    const item = dict.services.items.find((s) => serviceSlug(s) === slug);
+    if (!slug || !item) return null;
+    return resolveServiceView(item, media, enDict.services.items.find((s) => serviceSlug(s) === slug)).hero;
+  };
 
   return (
     <>
       <HomeJsonLd locale={locale} />
 
       {/* ── Hero: editorial masthead, bottom-anchored, one CTA + one text link ── */}
-      <section className="grain relative overflow-hidden bg-ink text-sand min-h-screen flex items-center">
+      <section className="grain relative overflow-hidden bg-ink text-sand min-h-dvh flex items-center">
         {media["home.hero"] && (
           <Image
           src={media["home.hero"]}
@@ -73,7 +66,7 @@ export default async function HomePage({
             <div className="flex flex-wrap items-center gap-8">
               <Link
                 href={`/${locale}/services`}
-                className="px-8 py-3.5 bg-clay hover:bg-clay-deep text-sand font-semibold rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.25)]"
+                className="px-8 py-3.5 bg-clay hover:bg-clay-deep text-sand font-semibold rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.25)]"
               >
                 {home.hero.cta}
               </Link>
@@ -90,12 +83,12 @@ export default async function HomePage({
       </section>
 
       {/* ── Stats ribbon ── */}
-      <section className="bg-ink py-10">
+      <section className="bg-ink border-t border-white/10 py-12">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {home.stats.map((stat, i) => (
               <RevealScale key={stat.label} delay={i * 100}>
-                <div className="text-center">
+                <div className="text-center md:border-s md:border-white/10 md:first:border-0">
                   <p className="font-display text-3xl md:text-4xl text-gold mb-1">{stat.value}</p>
                   <p className="text-sand/60 text-xs uppercase tracking-widest">{stat.label}</p>
                 </div>
@@ -118,8 +111,8 @@ export default async function HomePage({
           <div className="grid md:grid-cols-3 gap-10 md:gap-8 mb-12">
             {home.pillars.items.map((item, i) => (
               <RevealScale key={item.title} delay={i * 120}>
-                <div className="group p-6 rounded-xl border border-transparent hover:border-clay/20 hover:bg-sand/50 transition-all duration-300 hover-glow">
-                  <span className="font-display text-4xl text-gold/40 group-hover:text-gold block mb-3 transition-colors duration-300">
+                <div className="group p-6 rounded-xl border border-transparent hover:border-clay/20 hover:bg-sand/50 transition-all duration-300">
+                  <span className="font-display text-4xl text-clay/70 group-hover:text-clay block mb-3 transition-colors duration-300">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-semibold text-ink text-lg mb-2">{item.title}</h3>
@@ -136,7 +129,7 @@ export default async function HomePage({
       </section>
 
       {/* ── Sectors: a ledger, not a card grid ── */}
-      <section className="bg-sand-raised py-24">
+      <section className="bg-sand py-24">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-8">
           <Reveal className="mb-12 max-w-xl">
             <h2 className="font-display text-section-heading text-ink mb-3">
@@ -146,7 +139,9 @@ export default async function HomePage({
           </Reveal>
 
           <div className="border-t border-border">
-            {home.services.items.map((item, i) => (
+            {home.services.items.map((item, i) => {
+              const photo = sectorPhoto(serviceSlug(item));
+              return (
                 <RevealSlide key={item.title} delay={i * 100}>
                   <Link
                     href={
@@ -163,12 +158,17 @@ export default async function HomePage({
                       <h3 className="font-semibold text-ink text-lg mb-1 group-hover:text-clay transition-colors duration-300">{item.title}</h3>
                       <p className="text-ink-muted text-sm leading-relaxed max-w-md hidden sm:block">{item.desc}</p>
                     </div>
-                    <span className="inline-flex items-center text-sm font-semibold text-ink-faint group-hover:text-clay transition-all duration-300">
-                      <span className="rtl:-scale-x-100 transition-transform duration-300 group-hover:translate-x-2 rtl:group-hover:-translate-x-2">→</span>
-                    </span>
+                    {photo ? (
+                      <span className="relative block w-24 md:w-44 aspect-[4/3] overflow-hidden rounded-lg bg-sand-raised">
+                        <Image src={photo} alt="" fill sizes="(min-width: 768px) 176px, 96px" className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                      </span>
+                    ) : (
+                      <span aria-hidden className="inline-block text-sm font-semibold text-ink-faint group-hover:text-clay rtl:-scale-x-100">→</span>
+                    )}
                   </Link>
                 </RevealSlide>
-            ))}
+            );
+            })}
           </div>
 
           <div className="mt-10">
@@ -185,11 +185,6 @@ export default async function HomePage({
 
       {/* ── CTA: asymmetric close, one statement + one action ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-clay via-clay-deep to-clay py-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-1/2 start-1/3 -translate-x-1/2 w-[700px] h-[700px] rounded-full opacity-[0.12] blur-3xl animate-float"
-          style={{ background: "radial-gradient(circle, var(--ink) 0%, transparent 70%)" }}
-        />
         <Reveal className="relative max-w-5xl mx-auto px-6 sm:px-8 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="max-w-lg">
             <h2 className="font-display text-2xl md:text-3xl leading-tight text-sand mb-3">
@@ -202,7 +197,7 @@ export default async function HomePage({
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <Link
               href={`/${locale}/contact`}
-              className="px-8 py-3.5 bg-ink hover:bg-ink/90 text-sand font-semibold rounded-md text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(42,36,32,0.15),0_16px_32px_rgba(42,36,32,0.2)]"
+              className="px-8 py-3.5 bg-ink hover:bg-ink/90 text-sand font-semibold rounded-md text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(26,35,50,0.15),0_16px_32px_rgba(26,35,50,0.2)]"
             >
               {home.cta.donate}
             </Link>

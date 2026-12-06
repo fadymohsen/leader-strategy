@@ -93,8 +93,8 @@ export default async function AboutPage({
             <div className="grid grid-cols-2 gap-4">
               {about.stats.map((item, i) => (
                 <RevealScale key={item.label} delay={i * 100}>
-                  <div className="bg-sand-raised rounded-lg p-6 text-center border border-border h-full transition-all duration-300 hover:-translate-y-1 hover:border-clay hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.12)]">
-                    <p className="font-display text-2xl text-gold">{item.value}</p>
+                  <div className="bg-sand-raised rounded-lg p-6 text-center border border-border h-full transition-all duration-300 hover:-translate-y-1 hover:border-clay hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.12)]">
+                    <p className="font-display text-2xl text-clay">{item.value}</p>
                     <p className="text-xs text-ink-muted mt-1">{item.label}</p>
                   </div>
                 </RevealScale>
@@ -117,21 +117,21 @@ export default async function AboutPage({
           </Reveal>
           <div className="grid md:grid-cols-3 gap-6">
             <RevealScale>
-            <div className="bg-ink text-sand rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.18)]">
+            <div className="bg-ink text-sand rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(26,35,50,0.18)]">
               <p className="text-xs uppercase tracking-widest text-clay-soft font-semibold mb-3">01</p>
               <h3 className="font-display text-xl mb-3">{about.mission.mission.title}</h3>
               <p className="text-sand/70 leading-relaxed">{about.mission.mission.body}</p>
             </div>
             </RevealScale>
             <RevealScale delay={120}>
-            <div className="bg-clay text-sand rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.18)]">
+            <div className="bg-clay text-sand rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(26,35,50,0.18)]">
               <p className="text-xs uppercase tracking-widest text-sand/70 font-semibold mb-3">02</p>
               <h3 className="font-display text-xl mb-3">{about.mission.vision.title}</h3>
               <p className="text-sand/85 leading-relaxed">{about.mission.vision.body}</p>
             </div>
             </RevealScale>
             <RevealScale delay={240}>
-            <div className="bg-sand border border-border-strong rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(42,36,32,0.18)]">
+            <div className="bg-sand border border-border-strong rounded-lg p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(26,35,50,0.18)]">
               <p className="text-xs uppercase tracking-widest text-clay font-semibold mb-3">03</p>
               <h3 className="font-display text-xl mb-3 text-ink">
                 {about.slogan.title}
@@ -161,8 +161,8 @@ export default async function AboutPage({
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {about.values.map((val, i) => (
               <RevealScale key={val.title} delay={i * 90}>
-              <div className="group h-full p-6 rounded-lg border border-border hover:border-clay hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.10)] transition-all duration-300 text-center">
-                <span className="font-display text-3xl text-gold/50 group-hover:text-gold group-hover:scale-110 transition-all duration-300 block mb-2">
+              <div className="group h-full p-6 rounded-lg border border-border hover:border-clay hover:-translate-y-1 hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.10)] transition-all duration-300 text-center">
+                <span className="font-display text-3xl text-clay/70 group-hover:text-clay group-hover:scale-110 transition-all duration-300 block mb-2">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-semibold text-ink text-base mb-2">{val.title}</h3>
@@ -189,7 +189,7 @@ export default async function AboutPage({
             {sectorList.map((s, i) => (
               <RevealSlide key={s.tag} delay={i * 80}>
               <div
-                className="flex items-center gap-3 px-5 py-3 bg-sand-raised border border-border rounded-lg hover:border-clay hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(42,36,32,0.10)] transition-all duration-300"
+                className="flex items-center gap-3 px-5 py-3 bg-sand-raised border border-border rounded-lg hover:border-clay hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(26,35,50,0.10)] transition-all duration-300"
               >
                 <div>
                   <p className="font-semibold text-ink text-sm">{s.name}</p>

@@ -47,7 +47,7 @@ export default async function ResourcesPage({ params }: { params: Promise<{ loca
         <section className="bg-sand py-16">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 grid grid-cols-2 md:grid-cols-3 gap-4">
             {gallery.map((src, i) => (
-              <div key={`${src}-${i}`} className="relative aspect-square rounded-lg overflow-hidden">
+              <div key={`${src}-${i}`} className="relative photo-tile aspect-[4/3] rounded-lg overflow-hidden">
                 <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
               </div>
             ))}

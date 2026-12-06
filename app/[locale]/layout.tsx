@@ -166,7 +166,7 @@ function Footer({
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm hover:text-sand transition-colors"
+                    className="inline-block py-1 text-sm hover:text-sand transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -223,8 +223,11 @@ export default async function LocaleLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <DirSync locale={locale} />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[110] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sand">
+        {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
+      </a>
       <Navbar locale={locale} dict={dict} logoUrl={logoUrl} logoWhiteUrl={media["logoWhite"]} coursesVisible={coursesVisible} />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <Footer locale={locale} dict={dict} logoUrl={logoUrl} />
     </div>
   );

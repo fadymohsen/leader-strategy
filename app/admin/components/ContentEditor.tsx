@@ -10,6 +10,8 @@ import { MediaPickerModal } from "./MediaPickerModal";
 import { Panel, Tabs } from "./ui";
 import { Field, FileListEditor, ImageField, VideoListEditor } from "./fields";
 import { PhotoList, SubServicesEditor } from "./SubServices";
+import { EventGalleryEditor } from "./EventGalleryEditor";
+import type { GalleryItem } from "@/lib/media";
 import { resolveSubServices } from "@/lib/subservices";
 import { NO_PHOTO } from "@/lib/photo";
 import { parseVideo } from "@/lib/video";
@@ -35,7 +37,11 @@ export function ContentEditor({
   coursesVisible,
   onChangeDict,
   onChangeCoursesVisible,
+  gallery,
+  onChangeGallery,
 }: {
+  gallery: GalleryItem[];
+  onChangeGallery: (next: GalleryItem[]) => void;
   locale: Locale;
   section: SectionKey;
   en: Dictionary;
@@ -1533,25 +1539,6 @@ export function ContentEditor({
                 }
               />
               <Field
-                label={t("Forum Gallery Badge")}
-                dir={dir}
-                value={dict.news.forum.badge}
-                onChange={(v) =>
-                  update({ ...dict, news: { ...dict.news, forum: { ...dict.news.forum, badge: v } } })
-                }
-              />
-              <Field
-                label={t("Forum Gallery Headline")}
-                dir={dir}
-                value={dict.news.forum.headline}
-                onChange={(v) =>
-                  update({
-                    ...dict,
-                    news: { ...dict.news, forum: { ...dict.news.forum, headline: v } },
-                  })
-                }
-              />
-              <Field
                 label={t("Newsletter Headline")}
                 dir={dir}
                 value={dict.news.newsletter.headline}
@@ -1574,6 +1561,62 @@ export function ContentEditor({
                 }
               />
             </div>
+          </Panel>
+
+          <Panel defaultOpen>
+            <h3 className="font-display text-lg text-ink">{t("Events section")}</h3>
+            <p className="text-sm text-ink-muted">{t("The text is edited per language. Photos are shared by both languages.")}</p>
+            <Field
+              label={t("Forum Gallery Badge")}
+              dir={dir}
+              
+              value={dict.news.forum.badge}
+              onChange={(v) => update({ ...dict, news: { ...dict.news, forum: { ...dict.news.forum, badge: v } } })}
+            />
+            <Field
+              label={t("Forum Gallery Headline")}
+              dir={dir}
+              
+              value={dict.news.forum.headline}
+              onChange={(v) => update({ ...dict, news: { ...dict.news, forum: { ...dict.news.forum, headline: v } } })}
+            />
+            <Field
+              label={t("Description")}
+              dir={dir}
+              multiline
+              value={dict.news.forum.desc}
+              onChange={(v) => update({ ...dict, news: { ...dict.news, forum: { ...dict.news.forum, desc: v } } })}
+            />
+            <button
+              type="button"
+              onClick={() =>
+                setPicker({
+                  title: t("Add photos"),
+                  onSelect: () => {},
+                  onSelectMany: (urls) => {
+                    const stamp = Date.now();
+                    onChangeGallery([
+                      ...gallery,
+                      ...urls.map((src, i) => ({ id: `g-${stamp}-${i}`, src, altEn: "Gallery photo", altAr: "صورة من المعرض" })),
+                    ]);
+                  },
+                })
+              }
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-clay hover:bg-clay-deep text-sand text-sm font-semibold rounded-lg"
+            >
+              <Plus className="w-4 h-4" /> {t("Add photos")}
+            </button>
+            <EventGalleryEditor
+              gallery={gallery}
+              onChange={onChangeGallery}
+              onChangePhoto={(index) =>
+                setPicker({
+                  current: gallery[index]?.src,
+                  title: t("Change Photo"),
+                  onSelect: (src) => onChangeGallery(gallery.map((g, k) => (k === index ? { ...g, src } : g))),
+                })
+              }
+            />
           </Panel>
 
           <Panel defaultOpen>

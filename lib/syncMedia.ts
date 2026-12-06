@@ -83,3 +83,29 @@ export function syncMedia(prev: Dictionary, next: Dictionary, other: Dictionary)
     },
   };
 }
+
+/** `target` with each empty media field taken from `source`. Never overwrites; [] ("removed") is kept. */
+function fill<T extends Rec>(target: T, source: Rec | undefined): T {
+  const add = MEDIA.filter((f) => (get(target, f) ?? "") === "" && (get(source, f) ?? "") !== "");
+  return add.length ? { ...target, ...Object.fromEntries(add.map((f) => [f, get(source, f)])) } : target;
+}
+
+/** Returns `to` itself when nothing was missing. Matches only by stable ids (slug / icon), never by position. */
+export function fillMedia(to: Dictionary, from: Dictionary): Dictionary {
+  let changed = false;
+  const mark = <T,>(before: T, after: T) => {
+    if (before !== after) changed = true;
+    return after;
+  };
+  const items = to.services.items.map((item) => {
+    const source = from.services.items.find((s) => serviceKey(s) === serviceKey(item));
+    let out = fill(item, source);
+    if (out.subServices && source?.subServices) {
+      const subs = out.subServices.map((p) => mark(p, fill(p, source.subServices!.find((s) => s.slug === p.slug))));
+      if (subs.some((p, i) => p !== out.subServices![i])) out = { ...out, subServices: subs };
+    }
+    return mark(item, out);
+  });
+  const pages = to.resources.pages.map((p) => mark(p, fill(p, from.resources.pages.find((s) => s.slug === p.slug))));
+  return changed ? { ...to, services: { ...to.services, items }, resources: { ...to.resources, pages } } : to;
+}

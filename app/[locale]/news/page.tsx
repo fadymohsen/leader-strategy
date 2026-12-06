@@ -85,7 +85,7 @@ export default async function NewsPage({
               return (
               <article
                 key={article.title}
-                className={`bg-sand rounded-lg overflow-hidden border border-border hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.10)] transition-shadow flex flex-col ${
+                className={`bg-sand rounded-lg overflow-hidden border border-border hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.10)] transition-shadow flex flex-col ${
                   featured ? "md:col-span-2 lg:col-span-3 md:flex-row" : ""
                 }`}
               >
@@ -158,7 +158,7 @@ export default async function NewsPage({
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
             {gallery.map((img) => (
-              <div key={img.id || img.src} className="relative aspect-square rounded-lg overflow-hidden">
+              <div key={img.id || img.src} className="relative photo-tile aspect-[4/3] rounded-lg overflow-hidden">
                 <Image
                   src={img.src}
                   alt={locale === "ar" ? img.altAr : img.altEn}

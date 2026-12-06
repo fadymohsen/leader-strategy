@@ -86,7 +86,7 @@ export default async function CoursesPage({
               return (
               <div
                 key={course.title}
-                className="bg-sand rounded-lg overflow-hidden border border-border hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_16px_32px_rgba(163,70,42,0.10)] transition-shadow flex flex-col"
+                className="bg-sand rounded-lg overflow-hidden border border-border hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.10)] transition-shadow flex flex-col"
               >
                 {/* Card header */}
                 <div className="bg-ink p-6 text-sand">

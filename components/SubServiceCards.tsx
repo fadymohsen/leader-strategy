@@ -41,7 +41,7 @@ export function SubServiceCards({
             <RevealScale key={sub.slug} delay={(i % 4) * 100} className="h-full">
               <Link
                 href={`${base}/${sub.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-sand-raised p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-clay hover:shadow-[0_4px_12px_rgba(42,36,32,0.08),0_20px_40px_rgba(163,70,42,0.15)]"
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-sand-raised p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-clay hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_20px_40px_rgba(45,89,140,0.15)]"
               >
                 <span
                   aria-hidden

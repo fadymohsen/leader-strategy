@@ -27,7 +27,7 @@ import {
 import type { Dictionary } from "@/lib/i18n/en";
 import type { Locale } from "@/lib/i18n";
 import type { GalleryItem, MediaSlotDefinition } from "@/lib/media";
-import { syncMedia } from "@/lib/syncMedia";
+import { fillMedia, syncMedia } from "@/lib/syncMedia";
 import { AdminLogin } from "./AdminLogin";
 import { ContentEditor, CONTENT_SECTIONS, type SectionKey } from "./ContentEditor";
 import { MediaManager } from "./MediaManager";
@@ -118,13 +118,16 @@ function AdminShell({ initialAuthenticated }: { initialAuthenticated: boolean })
         coursesVisible: boolean;
         mediaSlots: MediaSlotDefinition[];
       };
-      setEn(data.en);
-      setAr(data.ar);
+      // photos set in only one language are copied to the other
+      const arFilled = fillMedia(data.ar, data.en);
+      const enFilled = fillMedia(data.en, arFilled);
+      setEn(enFilled);
+      setAr(arFilled);
       setMedia(data.media);
       setGallery(data.gallery);
       setCoursesVisible(data.coursesVisible);
       setMediaSlots(data.mediaSlots);
-      setDirty(false);
+      setDirty(arFilled !== data.ar || enFilled !== data.en);
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Failed to load data");
     } finally {
@@ -394,6 +397,11 @@ ${target}`)) return;
             <>
               {isContent && (
                 <ContentEditor
+                  gallery={gallery}
+                  onChangeGallery={(next) => {
+                    setGallery(next);
+                    setDirty(true);
+                  }}
                   key={view}
                   locale={locale}
                   section={view as SectionKey}
