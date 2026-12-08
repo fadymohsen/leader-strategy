@@ -514,7 +514,6 @@ const en = {
       {
         date: "March 2026",
         category: "Lawyers Conference",
-        sector: "lawyers",
         slug: "lawyers",
         title: "Lawyers Conference Brings Together Legal Professionals from Across Egypt",
         excerpt:
@@ -523,7 +522,6 @@ const en = {
       {
         date: "February 2026",
         category: "Leadership School",
-        sector: "graduates",
         slug: "leadership-school",
         title: "Leadership School Gathers Leaders from Across Egypt",
         excerpt:
@@ -532,7 +530,6 @@ const en = {
       {
         date: "January 2026",
         category: "ISP — Teachers",
-        sector: "teachers",
         slug: "isp",
         title: "Teacher-Leaders Training Program Completes 3rd Cohort",
         excerpt:
@@ -541,7 +538,6 @@ const en = {
       {
         date: "December 2025",
         category: "Leader Impact Next",
-        sector: "graduates",
         slug: "leader-impact-next",
         title: "50 Graduates Join Leader Impact Next Groups",
         excerpt:
