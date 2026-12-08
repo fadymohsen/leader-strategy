@@ -540,7 +540,6 @@ const ar: Dictionary = {
       {
         date: "ديسمبر ٢٠٢٥",
         category: "Leader Impact Next",
-        sector: "graduates",
         slug: "leader-impact-next",
         title: "٥٠ خريج بينضموا لمجموعات Leader Impact Next",
         excerpt:
