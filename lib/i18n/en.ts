@@ -700,8 +700,6 @@ export type ServiceItem = BaseDictionary["services"]["items"][number] & {
 export type NewsArticle = BaseDictionary["news"]["articles"][number] & {
   /** "" = automatic photo, "none" = no photo. */
   image?: string;
-  /** Sector key: graduates | doctors | lawyers | teachers | business | media */
-  sector?: string;
 };
 
 export type CourseItem = BaseDictionary["courses"]["items"][number] & {

@@ -50,7 +50,9 @@ interface Props {
 export function NewsArticlesFilter({ articles, filters, readMore, locale }: Props) {
   const [active, setActive] = useState<SectorKey | null>(null);
 
-  const visible = active ? articles.filter((a) => a.sector === active) : articles;
+  const visible = active
+    ? articles.filter((a) => a.slug && SECTOR_BY_SLUG[a.slug] === active)
+    : articles;
 
   return (
     <>
