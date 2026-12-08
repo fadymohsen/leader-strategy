@@ -33,6 +33,13 @@ type Filters = {
 const SECTOR_KEYS = ["graduates", "doctors", "lawyers", "teachers", "business", "media"] as const;
 type SectorKey = (typeof SECTOR_KEYS)[number];
 
+const SECTOR_BY_SLUG: Record<string, SectorKey> = {
+  "lawyers": "lawyers",
+  "isp": "teachers",
+  "leader-impact-next": "graduates",
+  "leadership-school": "graduates",
+};
+
 interface Props {
   articles: NewsArticle[];
   filters: Filters;
