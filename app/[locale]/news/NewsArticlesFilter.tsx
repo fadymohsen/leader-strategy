@@ -4,6 +4,21 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { NewsArticle } from "@/lib/i18n/en";
+import { photoOr } from "@/lib/photo";
+
+const ARTICLE_PHOTOS: [string, string][] = [
+  ["Lawyers Conference", "/images/strategy-team.jpeg"],
+  ["مؤتمر المحامين", "/images/strategy-team.jpeg"],
+  ["Leadership School", "/images/leadership-school.jpeg"],
+  ["مدرسة القيادة", "/images/leadership-school.jpeg"],
+  ["ISP", "/images/team-lead-up-workshop.jpg"],
+  ["Leader Impact Next", "/images/graduates-gathering.jpg"],
+];
+
+function resolvePhoto(article: NewsArticle): string | null {
+  const match = ARTICLE_PHOTOS.find(([key]) => article.title.includes(key) || article.category.includes(key));
+  return photoOr(article.image, match ? match[1] : null);
+}
 
 type Filters = {
   all: string;
@@ -23,10 +38,9 @@ interface Props {
   filters: Filters;
   readMore: string;
   locale: string;
-  articlePhoto: (article: NewsArticle) => string | null;
 }
 
-export function NewsArticlesFilter({ articles, filters, readMore, locale, articlePhoto }: Props) {
+export function NewsArticlesFilter({ articles, filters, readMore, locale }: Props) {
   const [active, setActive] = useState<SectorKey | null>(null);
 
   const visible = active ? articles.filter((a) => a.sector === active) : articles;
@@ -68,7 +82,7 @@ export function NewsArticlesFilter({ articles, filters, readMore, locale, articl
       ) : (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visible.map((article, i) => {
-            const photo = articlePhoto(article);
+            const photo = resolvePhoto(article);
             const featured = i === 0 && photo && !active;
             return (
               <article

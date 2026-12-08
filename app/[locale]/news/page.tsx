@@ -9,22 +9,6 @@ import { NewsletterForm } from "./NewsletterForm";
 import { NewsArticlesFilter } from "./NewsArticlesFilter";
 import { VideoGrid } from "@/components/VideoGrid";
 import { getNewsGallery, getSiteMedia } from "@/lib/media";
-import { photoOr } from "@/lib/photo";
-
-// Article title -> a real photo, where one exists. The rest stay text-only rather than reuse a stand-in.
-const ARTICLE_PHOTOS: [string, string][] = [
-  ["Lawyers Conference", "/images/strategy-team.jpeg"],
-  ["مؤتمر المحامين", "/images/strategy-team.jpeg"],
-  ["Leadership School", "/images/leadership-school.jpeg"],
-  ["مدرسة القيادة", "/images/leadership-school.jpeg"],
-  ["ISP", "/images/team-lead-up-workshop.jpg"],
-  ["Leader Impact Next", "/images/graduates-gathering.jpg"],
-];
-
-function articlePhoto(title: string, category: string) {
-  const match = ARTICLE_PHOTOS.find(([key]) => title.includes(key) || category.includes(key));
-  return match ? match[1] : null;
-}
 
 export async function generateMetadata({
   params,
@@ -84,7 +68,6 @@ export default async function NewsPage({
             filters={news.filters}
             readMore={news.readMore}
             locale={locale}
-            articlePhoto={(article) => photoOr(article.image, articlePhoto(article.title, article.category))}
           />
         </div>
       </section>
