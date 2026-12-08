@@ -525,6 +525,7 @@ const ar: Dictionary = {
       {
         date: "فبراير ٢٠٢٦",
         category: "مدرسة القيادة",
+        sector: "graduates",
         slug: "leadership-school",
         title: "مدرسة القيادة تجمع قادة من كل محافظات مصر",
         excerpt:

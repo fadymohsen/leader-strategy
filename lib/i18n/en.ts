@@ -523,6 +523,7 @@ const en = {
       {
         date: "February 2026",
         category: "Leadership School",
+        sector: "graduates",
         slug: "leadership-school",
         title: "Leadership School Gathers Leaders from Across Egypt",
         excerpt:
