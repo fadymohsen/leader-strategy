@@ -115,12 +115,9 @@ export default async function NewsPage({
             <span className="inline-block mb-3 text-clay text-xs font-semibold uppercase tracking-widest">
               {news.forum.badge}
             </span>
-            <h2 className="font-display text-section-heading text-ink mb-3">
+            <h2 className="font-display text-section-heading text-ink">
               {news.forum.headline}
             </h2>
-            <p className="text-ink-muted text-base md:text-lg">
-              {news.forum.desc}
-            </p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
