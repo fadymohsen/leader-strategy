@@ -6,6 +6,7 @@ import { getDictionary, isValidLocale } from "@/lib/i18n";
 import { buildMetadata, pageMeta } from "@/lib/seo/metadata";
 import { NewsJsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "./NewsletterForm";
+import { NewsArticlesFilter } from "./NewsArticlesFilter";
 import { VideoGrid } from "@/components/VideoGrid";
 import { getNewsGallery, getSiteMedia } from "@/lib/media";
 import { photoOr } from "@/lib/photo";
@@ -78,47 +79,13 @@ export default async function NewsPage({
       {/* ── Articles Grid ── */}
       <section className="bg-sand-raised py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {news.articles.map((article, i) => {
-              const photo = photoOr(article.image, articlePhoto(article.title, article.category));
-              const featured = i === 0 && photo;
-              return (
-              <article
-                key={article.title}
-                className={`bg-sand rounded-lg overflow-hidden border border-border hover:shadow-[0_4px_12px_rgba(26,35,50,0.08),0_16px_32px_rgba(45,89,140,0.10)] transition-shadow flex flex-col ${
-                  featured ? "md:col-span-2 lg:col-span-3 md:flex-row" : ""
-                }`}
-              >
-                {photo && (
-                  <div className={`relative shrink-0 ${featured ? "aspect-[16/9] md:aspect-auto md:w-2/5" : "aspect-[16/9]"}`}>
-                    <Image src={photo} alt="" fill sizes={featured ? "(min-width: 768px) 40vw, 100vw" : "(min-width: 768px) 33vw, 100vw"} className="object-cover" />
-                  </div>
-                )}
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-4">
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-clay-soft text-clay-deep rounded-full">
-                      {article.category}
-                    </span>
-                    <span className="text-xs text-ink-faint">{article.date}</span>
-                  </div>
-                  <h2 className="font-semibold text-ink text-lg mb-3 leading-snug flex-1">
-                    {article.title}
-                  </h2>
-                  <p className="text-ink-muted text-sm leading-relaxed mb-5">{article.excerpt}</p>
-                  {article.slug && (
-                    <Link
-                      href={`/${locale}/services/${article.slug}`}
-                      className="self-start text-sm font-semibold text-clay hover:text-clay-deep transition-colors inline-flex items-center gap-1"
-                    >
-                      {news.readMore}
-                      <span aria-hidden className="text-base">{locale === "ar" ? "←" : "→"}</span>
-                    </Link>
-                  )}
-                </div>
-              </article>
-              );
-            })}
-          </div>
+          <NewsArticlesFilter
+            articles={news.articles}
+            filters={news.filters}
+            readMore={news.readMore}
+            locale={locale}
+            articlePhoto={(article) => photoOr(article.image, articlePhoto(article.title, article.category))}
+          />
         </div>
       </section>
 

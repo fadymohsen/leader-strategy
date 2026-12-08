@@ -481,6 +481,15 @@ const ar: Dictionary = {
       sub: "آخر التحديثات من حركة Leader Strategies، من القاهرة للإسكندرية ومن المنيا لأسيوط وطنطا.",
     },
     readMore: "اقرأ المزيد",
+    filters: {
+      all: "الكل",
+      graduates: "الخريجون",
+      doctors: "الأطباء",
+      lawyers: "المحامون",
+      teachers: "المدرسون",
+      business: "رجال الأعمال",
+      media: "الميديا",
+    },
     servicesCta: {
       headline: "استكشف خدماتنا",
       body: "كل خدمة مصممة لمجالك المهني — لبناء قادة يؤثرون في عالمهم للمسيح.",
@@ -507,6 +516,7 @@ const ar: Dictionary = {
       {
         date: "مارس ٢٠٢٦",
         category: "مؤتمر المحامين",
+        sector: "lawyers",
         slug: "lawyers",
         title: "مؤتمر المحامين يجمع رجال القانون من كل أنحاء مصر",
         excerpt:
@@ -523,6 +533,7 @@ const ar: Dictionary = {
       {
         date: "يناير ٢٠٢٦",
         category: "ISP — المدرسون",
+        sector: "teachers",
         slug: "isp",
         title: "برنامج تدريب المدرسين-القادة يخرّج دفعته التالتة",
         excerpt:
@@ -531,6 +542,7 @@ const ar: Dictionary = {
       {
         date: "ديسمبر ٢٠٢٥",
         category: "Leader Impact Next",
+        sector: "graduates",
         slug: "leader-impact-next",
         title: "٥٠ خريج بينضموا لمجموعات Leader Impact Next",
         excerpt:
